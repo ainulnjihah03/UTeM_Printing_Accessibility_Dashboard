@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071e49">
+  <meta name="description" content="UTeM Main Campus printing and photocopy facilities accessibility dashboard.">
+  <title>UTeM — Campus Printing Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=campus-map-layout">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="UTeM home">
+      <span class="brand-mark"><img class="brand-logo" src="utem-logo.webp" alt="Universiti Teknikal Malaysia Melaka (UTeM)" width="150" height="86"></span>
+    </a>
+    <div class="top-divider"></div>
+    <div class="heading"><p class="eyebrow">MAIN CAMPUS · GROUP I</p><h1>Campus Printing Access</h1><p class="heading-sub">Based Assessment of Printing and Photocopy Facilities Accessibility at UTeM</p></div>
+    <div class="header-meta"><span class="live-dot"></span> DATA REVIEWED <span class="meta-divider">/</span> <span id="today"></span></div>
+  </header>
+
+  <main class="dashboard">
+    <section class="metrics" aria-label="Campus overview">
+      <article class="metric-card"><span class="metric-icon icon-printer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 18H4a2 2 0 0 1-2-2v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/><path d="M18 11h.01"/></svg></span><div><p class="metric-label">Printing facilities</p><div class="metric-value" id="metric-facilities">02</div><p class="metric-note">locations on campus</p></div><span class="metric-orb orb-blue"></span></article>
+      <article class="metric-card"><span class="metric-icon icon-building" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3ZM5 10v8m4-8v8m6-8v8m4-8v8M3 21h18m-15-3h12"/></svg></span><div><p class="metric-label">Faculties monitored</p><div class="metric-value" id="metric-faculties">06</div><p class="metric-note">across the Main Campus</p></div><span class="metric-orb orb-teal"></span></article>
+      <article class="metric-card"><span class="metric-icon icon-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><div><p class="metric-label">Within 300 m · estimate</p><div class="metric-value"><span id="metric-accessible">04</span><small> / <span id="metric-total">06</span></small></div><p class="metric-note">using sample distances</p></div><span class="metric-orb orb-green"></span></article>
+      <article class="metric-card"><span class="metric-icon icon-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><p class="metric-label">Accessibility radius</p><div class="metric-value">300<small> m</small></div><p class="metric-note">walking distance threshold</p></div><span class="metric-orb orb-violet"></span></article>
+    </section>
+
+    <section class="workspace" aria-label="Campus map and faculty directory">
+      <aside class="sidebar panel" aria-label="Faculty directory">
+        <div class="map-settings-heading"><span class="filter-icon">≡</span><span>FACULTIES</span><span class="list-count" id="list-count">06</span></div>
+        <div class="faculty-list" id="faculty-list"></div>
+        <div class="printing-points-heading"><span>PRINTING POINTS</span><span class="list-count">02</span></div>
+        <div class="printing-points">
+          <div class="printing-point"><span class="facility-dot dot-amber"></span><b>Sasana Niaga</b></div>
+          <div class="printing-point"><span class="facility-dot dot-violet"></span><b>Kafe Satria</b></div>
+        </div>
+        <div class="settings-note">* Sample distances</div>
+      </aside>
+      <section class="map-panel panel" aria-label="Schematic campus map">
+        <div class="map-topline"><div><span class="map-live"></span><span>MAIN CAMPUS MAP</span></div><span class="map-coords">2°18′ N &nbsp; 102°19′ E</span></div>
+        <div class="map-canvas">
+          <svg class="map-art" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic map of faculty buildings and printing locations">
+            <defs><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#d8e4e9" stroke-width="1"/></pattern><pattern id="minor" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0v8" fill="none" stroke="#e8edf0" stroke-width=".6"/></pattern></defs>
+            <rect width="1000" height="600" fill="#f4f2e8"/><rect width="1000" height="600" fill="url(#minor)" opacity=".8"/>
+            <path d="M845-10h155v620H900c-25-78-70-114-58-194 11-79 51-119 12-196-26-53-15-111-9-230Z" fill="#b9e2e3"/><path d="M879-8c-3 76-19 128 6 187 40 92 1 126-7 217-7 72 38 111 57 204" fill="none" stroke="#96d0d4" stroke-width="4"/>
+            <path d="M50 84c94 22 151-13 217 28s121 2 206 2 132 35 200 8 118-8 178-17" fill="none" stroke="#fff" stroke-width="24"/><path d="M50 84c94 22 151-13 217 28s121 2 206 2 132 35 200 8 118-8 178-17" fill="none" stroke="#c5cbd0" stroke-width="1.5"/>
+            <path d="M-20 420c100-39 130-5 198-48s111-43 191-16 104-13 174-59 97-40 153-20 108-42 192-43 97 20 150 4" fill="none" stroke="#fff" stroke-width="28"/><path d="M-20 420c100-39 130-5 198-48s111-43 191-16 104-13 174-59 97-40 153-20 108-42 192-43 97 20 150 4" fill="none" stroke="#c2c7cf" stroke-width="1.4"/>
+            <path d="M140 620c55-72 75-126 112-203s36-130 93-204 70-97 91-190M405 620c-18-74 0-120 48-175s76-65 91-132 49-95 133-142M614 610c-19-93 27-148 72-194s79-51 95-112 46-85 145-115M10 264c101 28 151 4 218-41s112-80 176-94M275 10c-6 75 30 111 88 148s65 87 40 145-52 79-56 139" fill="none" stroke="#fff" stroke-width="17"/><path d="M140 620c55-72 75-126 112-203s36-130 93-204 70-97 91-190M405 620c-18-74 0-120 48-175s76-65 91-132 49-95 133-142M614 610c-19-93 27-148 72-194s79-51 95-112 46-85 145-115M10 264c101 28 151 4 218-41s112-80 176-94M275 10c-6 75 30 111 88 148s65 87 40 145-52 79-56 139" fill="none" stroke="#c2c7cf" stroke-width="1.2"/>
+            <path d="m96 156 41-31 33 8 14 35-37 26-43-9zM470 64l46-19 35 13 6 34-38 22-51-14zM734 167l39-26 42 14 4 34-42 22-37-12zM161 503l46-25 33 18-4 37-49 14-31-16zM554 455l32-28 47 5 17 41-41 26-48-12zM745 493l47-23 26 19-8 44-41 10-29-21z" fill="#cde4bd" opacity=".9"/>
+            <path d="M410 326c-33-22-17-70 10-80 29-11 58 10 73 1 36-20 67-24 89-3s8 57-23 67c-29 9-21 34-57 42-37 8-59-10-92-27ZM498 149c-11-35 14-67 55-73 33-5 69 14 67 46-1 28-44 44-58 65-18 27-54 11-64-38Z" fill="#bfe8d0" opacity=".7"/>
+            <path d="M102 481c79-75 101-176 143-231S338 161 390 90s130-93 205-65c64 23 84 78 155 86s133-2 176 38M102 481c60 55 126 37 194 13s130 31 192 16 70-57 118-65 99 20 139 58" fill="none" stroke="#507cce" stroke-width="2" stroke-dasharray="9 8" opacity=".75"/>
+            <g class="map-label"><text x="296" y="115">ACADEMIC ZONE</text><text x="626" y="98">CAMPUS GARDEN</text><text x="780" y="352">MAIN LAKE</text><text x="420" y="550">UNIVERSITY ROAD</text></g>
+            <g class="map-building"><rect x="185" y="249" width="70" height="46" rx="4"/><rect x="268" y="265" width="56" height="39" rx="4"/><rect x="341" y="205" width="68" height="44" rx="4"/><rect x="430" y="228" width="57" height="39" rx="4"/><rect x="575" y="215" width="61" height="48" rx="4"/><rect x="681" y="273" width="61" height="45" rx="4"/><rect x="367" y="384" width="68" height="41" rx="4"/><rect x="510" y="382" width="62" height="40" rx="4"/><rect x="633" y="405" width="71" height="41" rx="4"/></g>
+          </svg>
+          <div class="zone zone-a" data-zone="ftkek"></div><div class="zone zone-b" data-zone="ftke"></div><div class="zone zone-c" data-zone="ftkip"></div><div class="zone zone-d" data-zone="ftmk"></div><div class="zone zone-e" data-zone="ftkm"></div><div class="zone zone-f" data-zone="faix"></div>
+          <div class="map-marker faculty-marker m-ftkek" data-faculty="ftkek" style="--marker:#4e84f5"><span class="marker-pin"><i></i></span><span class="marker-tag">FTKEK</span></div>
+          <div class="map-marker faculty-marker m-ftke" data-faculty="ftke" style="--marker:#70b858"><span class="marker-pin"><i></i></span><span class="marker-tag">FTKE</span></div>
+          <div class="map-marker faculty-marker m-ftkip" data-faculty="ftkip" style="--marker:#f48b42"><span class="marker-pin"><i></i></span><span class="marker-tag">FTKIP</span></div>
+          <div class="map-marker faculty-marker m-ftmk" data-faculty="ftmk" style="--marker:#9a72ed"><span class="marker-pin"><i></i></span><span class="marker-tag">FTMK</span></div>
+          <div class="map-marker faculty-marker m-ftkm" data-faculty="ftkm" style="--marker:#16b4bd"><span class="marker-pin"><i></i></span><span class="marker-tag">FTKM</span></div>
+          <div class="map-marker faculty-marker m-faix" data-faculty="faix" style="--marker:#ee70a6"><span class="marker-pin"><i></i></span><span class="marker-tag">FAIX</span></div>
+          <div class="map-marker facility-marker m-sasana" style="--marker:#e7a730"><span class="facility-pin"><i></i></span><span class="marker-tag"><b>Sasana Niaga</b><small>PRINTING POINT</small></span></div><div class="map-marker facility-marker m-kafe" style="--marker:#8055d9"><span class="facility-pin"><i></i></span><span class="marker-tag"><b>Kafe Satria</b><small>PRINTING POINT</small></span></div>
+          <div class="north-mark"><span>N</span><b>▲</b></div><div class="map-scale"><span>0</span><span>100</span><span>200</span><span>300 m</span><i></i></div>
+          <div class="map-key"><div class="key-heading">LEGEND <span>⌃</span></div><div class="key-line"><i class="key-pin key-yellow"></i>Sasana Niaga</div><div class="key-line"><i class="key-pin key-purple"></i>Kafe Satria</div><div class="key-line"><i class="key-square"></i>Faculty buildings</div><div class="key-line"><i class="key-dash"></i>Campus boundary</div><div class="key-subtitle">DISTANCE ZONES</div><div class="key-line"><i class="key-zone z100"></i>100 m</div><div class="key-line"><i class="key-zone z200"></i>200 m</div><div class="key-line"><i class="key-zone z300"></i>300 m</div></div>
+          <div class="map-attribution">SCHEMATIC MAP · NOT FOR NAVIGATION</div>
+        </div>
+        <div class="map-footer"><span><i class="footer-dot"></i> 6 faculties <span class="footer-sep">·</span> 2 printing locations</span><span class="map-footer-right">LOWEST SAMPLE DISTANCE <b id="next-distance">180 m*</b></span></div>
+      </section>
+
+    </section>
+
+    <section class="analytics" aria-label="Accessibility analysis">
+      <article class="panel chart-panel distance-panel"><div class="panel-heading"><span class="heading-icon bars-icon"><i></i><i></i><i></i></span><div><h2>Distance to nearest printing location</h2><p>ILLUSTRATIVE SAMPLE VALUES · NOT ROUTE MEASUREMENTS</p></div><span class="unit-tag">METRES</span></div><div class="distance-chart" id="distance-chart" role="img" aria-label="Illustrative chart of faculty distances to printing locations"></div></article>
+      <article class="panel chart-panel access-panel"><div class="panel-heading"><span class="heading-icon ring-icon"></span><div><h2>Accessibility level</h2><p>BASED ON A 300 METRE RADIUS</p></div></div><div class="access-content"><div class="donut-wrap"><div class="donut" id="donut"><div class="donut-center"><strong id="donut-percent">67%</strong><span>ACCESSIBLE</span></div></div></div><div class="donut-legend"><div><i class="legend-dot green-dot"></i><span><b id="legend-accessible">4 faculties</b><small>Within 300 m</small></span></div><div><i class="legend-dot amber-dot"></i><span><b id="legend-outside">2 faculties</b><small>Beyond 300 m</small></span></div></div></div><div class="access-foot"><span>REFERENCE THRESHOLD</span><b>300 m</b></div></article>
+      <article class="panel summary-panel"><div class="panel-heading"><span class="heading-icon summary-icon">✓</span><div><h2>Summary</h2><p>CURRENT CAMPUS STATUS</p></div></div><div class="summary-rows"><div class="summary-row"><span class="summary-check">✓</span><span>Printing facilities</span><b id="summary-facilities">02</b></div><div class="summary-row"><span class="summary-check">✓</span><span>Total faculties</span><b id="summary-total">06</b></div><div class="summary-row"><span class="summary-check">✓</span><span>Accessible within 300 m</span><b id="summary-accessible">04</b></div><div class="summary-row"><span class="summary-check summary-out">↗</span><span>Beyond the threshold</span><b id="summary-outside">02</b></div></div><div class="summary-note"><span>i</span><span>Distances shown are illustrative sample values.</span></div></article>
+    </section>
+    <footer class="page-footer"><span>UTeM <i>·</i> MAIN CAMPUS</span><span>Printing facilities accessibility dashboard <i>·</i> Distances require verification against current walking routes</span><span>INTERFACE DESIGN <b>01.0</b></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
